@@ -1,0 +1,36 @@
+
+<div class="container">
+    <h2>Take</h2>
+    <br>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    Interval
+                </div>
+                <div class="card-body">
+                    <button class="btn btn-primary" #addbtn (click)="subscribeVideo()">
+                        Subscribe
+                    </button>
+                    <button class="btn btn-danger ms-4" #addbtn (click)="unsubscribe()">
+                        Unsubscribe
+                    </button>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    Videos
+                </div>
+                <div class="card-body">
+                    <div *ngFor="let item of takeData">
+                        <p>Video No {{ item }}</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

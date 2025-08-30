@@ -1,0 +1,35 @@
+import { CommonModule } from '@angular/common';
+import { Component, ElementRef, ViewChild, viewChild } from '@angular/core';
+import { NgModel } from '@angular/forms';
+import { fromEvent } from 'rxjs';
+
+@Component({
+  selector: 'app-form-event',
+  imports: [CommonModule],
+  templateUrl: './form-event.component.html',
+  styleUrl: './form-event.component.css'
+})
+export class FormEventComponent {
+  @ViewChild('addbtn') addbtn!: ElementRef;
+  @ViewChild('firstVideoContainer') firstVideoContainer!: ElementRef;
+  @ViewChild('secondVideoContainer') secondVideoContainer!: ElementRef;
+private count = 0;
+  ngOnInit(): void {
+  }
+  ngAfterViewInit(){
+    fromEvent(this.addbtn.nativeElement, 'click').subscribe((data)=>{
+      console.log(data);
+      this.count++;
+      this.AddVideo("video No"+this.count,this.firstVideoContainer.nativeElement);
+      this.AddVideo("video No"+this.count,this.secondVideoContainer.nativeElement);
+
+    })
+
+  }
+
+  AddVideo(data:any,element:any):void{
+    let video = document.createElement('li');
+    video.innerText = data;
+    element.appendChild(video);
+  }
+}

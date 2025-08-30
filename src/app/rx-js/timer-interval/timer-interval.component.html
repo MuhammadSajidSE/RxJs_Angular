@@ -1,0 +1,43 @@
+<p>timer-interval works!</p>
+<!-- <div *ngFor="let item of listVideo">
+<p>{{ item }}</p>
+</div> -->
+
+<div class="container">
+    <h2>Form Event</h2>
+    <br>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    Interval
+                </div>
+                <div class="card-body">
+                    <button class="btn btn-primary" #addbtn (click)="subscribeVideo()">
+                        Subscribe
+                    </button>
+                    <button class="btn btn-danger ms-4" #addbtn (click)="unsubscribe()">
+                        Unsubscribe
+                    </button>
+                    <button class="btn btn-success ms-4" #addbtn (click)="clearVideo()">
+                        Clear Video
+                    </button>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    Videos
+                </div>
+                <div class="card-body">
+                    <div *ngFor="let item of listVideo">
+                        <p>Video No {{ item }}</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

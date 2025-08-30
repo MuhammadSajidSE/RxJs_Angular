@@ -1,0 +1,72 @@
+<div class="container">
+    <h2>Of and Form</h2>
+    <br>
+
+    <!-- Row 1 -->
+    <div class="row mb-4">
+        <!-- Left column (Of + Buttons) -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    Of
+                </div>
+                <div class="card-body">
+                    <button class="btn btn-primary ms-4" (click)="ofSubscribe()">
+                        Subscribe
+                    </button>
+                    <button class="btn btn-success ms-4" (click)="ofUnsubscribe()">
+                        Unsubscribe
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Middle column (Videos 1) -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    of Video
+                </div>
+                <div class="card-body">
+                    <div *ngFor="let item of ofdata">
+                        <p>Video No {{ item }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right column (Videos 2) -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    From Video
+                </div>
+                <div class="card-body">
+                    <div *ngFor="let item of fromdata">
+                        <p>Video No {{ item }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="row">
+        <!-- Only Of + Buttons -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    From
+                </div>
+                <div class="card-body">
+                    <button class="btn btn-primary ms-4" (click)="fromSubscribable()">
+                        Subscribe
+                    </button>
+                    <button class="btn btn-success ms-4" (click)="fromUnsubscribe()">
+                        Unsubscribe
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
