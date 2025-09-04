@@ -11,6 +11,14 @@ import { CustomObservableComponent } from './rx-js/custom-observable/custom-obse
 import { MapComponent } from './rx-js/map/map.component';
 import { TapComponent } from './rx-js/tap/tap.component';
 import { TakeComponent } from './rx-js/take/take.component';
+import { RetryComponent } from './rx-js/retry/retry.component';
+import { DebounceTimeComponent } from './rx-js/debounce-time/debounce-time.component';
+import { DetailUserComponent } from './rx-js/debounce-time/detail-user/detail-user.component';
+import { UserlistComponent } from './rx-js/debounce-time/userlist/userlist.component';
+import { SubjectReplaceComponent } from './rx-js/subject-replace/subject-replace.component';
+import { AsycnSubjectComponent } from './rx-js/asycn-subject/asycn-subject.component';
+import { ConcateComponent } from './rx-js/concate/concate.component';
+import { MergeComponent } from './rx-js/merge/merge.component';
 export const routes: Routes = [
     {path:"" ,redirectTo:'promise',pathMatch:'full'},
     {path:"promise" ,component:FinalPromiceComponent},
@@ -24,5 +32,15 @@ export const routes: Routes = [
         {path:"map",component:MapComponent},
         {path:"tap",component:TapComponent},
         {path:"take",component:TakeComponent},
+        {path:"Retry",component:RetryComponent},
+        {path:"SubjectReplace",component:SubjectReplaceComponent},
+        {path:"AsyncSuject",component:AsycnSubjectComponent},
+        {path:"Concat",component:ConcateComponent},
+        {path:"merge",component:MergeComponent},
+        {path:"Debounce-time",component:DebounceTimeComponent,children:[
+        { path: "", redirectTo: "userlist", pathMatch: "full" },
+        {path:"userlist/DetailUser",component:DetailUserComponent},
+        {path:"userlist",component:UserlistComponent},
+        ]},
     ]}
 ];

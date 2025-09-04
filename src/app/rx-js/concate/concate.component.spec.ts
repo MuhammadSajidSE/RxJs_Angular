@@ -1,0 +1,23 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { ConcateComponent } from './concate.component';
+
+describe('ConcateComponent', () => {
+  let component: ConcateComponent;
+  let fixture: ComponentFixture<ConcateComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ConcateComponent]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(ConcateComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

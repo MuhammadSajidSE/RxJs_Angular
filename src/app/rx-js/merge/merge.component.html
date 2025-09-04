@@ -1,0 +1,53 @@
+<h2>Merge function in Rxjs</h2>
+<div class="container">
+  <div class="row">
+    <!-- Card 1 -->
+    <div class="col-md-4">
+      <div class="card">
+        <h5 class="card-header">Source 1</h5>
+        <div class="card-body">
+          <h5 class="card-title">Special title treatment</h5>
+          <p class="card-text">Reels No [1,2,3,4]</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="col-md-4">
+      <div class="card">
+        <h5 class="card-header">Source 2</h5>
+        <div class="card-body">
+          <h5 class="card-title">Special title treatment</h5>
+          <p class="card-text">channel No [1,2,3,4,5,6,7,8]</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col-md-4">
+      <div class="card">
+        <h5 class="card-header">Source 3</h5>
+        <div class="card-body">
+          <h5 class="card-title">Special title treatment</h5>
+          <p class="card-text">video No [1,2,3,5,6]</p>
+        </div>
+      </div>
+    </div>
+  </div>
+<br>
+<br>
+  <!-- Second Row (Centered Card) -->
+  <div class="row">
+    <div class="col-md-4 offset-md-4">
+      <div class="card">
+        <h5 class="card-header">Subscribtion Data</h5>
+        <div class="card-body">
+          <h5 class="card-title">Special title treatment</h5>
+          <div *ngFor="let item of SubscribeSource">
+          <p class="card-text">{{item}}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

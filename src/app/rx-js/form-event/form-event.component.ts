@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, ElementRef, ViewChild, viewChild } from '@angular/core';
 import { NgModel } from '@angular/forms';
 import { fromEvent } from 'rxjs';
+import { SubjectServiceService } from '../../service/subject-service.service';
 
 @Component({
   selector: 'app-form-event',
@@ -14,7 +15,22 @@ export class FormEventComponent {
   @ViewChild('firstVideoContainer') firstVideoContainer!: ElementRef;
   @ViewChild('secondVideoContainer') secondVideoContainer!: ElementRef;
 private count = 0;
+/**
+ *
+ */
+constructor(private subjectservice:SubjectServiceService) {
+  
+}
   ngOnInit(): void {
+    this.subjectservice.ButtonName.next("From Event")
+    // console.log("form event triger")
+    this.subjectservice.ButtonName.subscribe((data)=>{
+      console.log(data);
+    })
+  }
+  ngOnDestroy():void{
+    this.subjectservice.SetButtonName("");
+
   }
   ngAfterViewInit(){
     fromEvent(this.addbtn.nativeElement, 'click').subscribe((data)=>{

@@ -1,0 +1,50 @@
+<div class="container mt-4">
+    <!-- Top centered input card -->
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card text-center">
+                <div class="card-header">
+                    Videos Upload
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Sab Ka Name Ap sa</h5>
+
+                    <!-- Input + Button in same row -->
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Enter Videos" #inputvideo>
+                        <button class="btn btn-primary" type="button"
+                            (click)="UploadVideo(inputvideo.value)">Upload</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Three cards in one row -->
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Featured</div>
+                <div class="card-body">
+                    <h5 class="card-title">My Videos</h5>
+                        <p class="card-text">{{lastvideo}}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Featured</div>
+                <div class="card-body">
+                    <h5 class="card-title">User One</h5>
+                    <div *ngFor="let Videos of UserOneSubscribVideo ">
+                        <p class="card-text">{{Videos}}</p>
+                    </div>
+                    <a class="btn btn-primary" [ngClass]="UserOneSubscribe? 'btn-danger':'btn-success'"
+                        (click)="UserOnesubscribe()">{{UserOneSubscribe?"Unsubcribe":"Complete Subscribe"}}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

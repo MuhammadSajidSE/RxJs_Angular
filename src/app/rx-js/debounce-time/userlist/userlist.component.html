@@ -1,0 +1,9 @@
+<p>userlist works!</p>
+<a routerLink="DetailUser">Detail User</a>
+<button (click)="GetUserList()">Get All User</button>
+
+<input type="text" [formControl]="searchControl" placeholder="Enter Search name"/>
+
+<div *ngFor="let user of FilteredUsers">
+  {{ user.firstName }}
+</div>
